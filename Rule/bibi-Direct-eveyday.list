@@ -14,38 +14,38 @@ DOMAIN-SUFFIX,www.speedtest.net
 DOMAIN-SUFFIX,image.tmdb.org
 DOMAIN-SUFFIX,www.miqk.cc
 # > 玩偶哥哥 (Wogg)
-host, wogg.xxooo.cf
-host, wogg.333232.xyz
-host, www.wogg.one
-host, www.wogg.lol
+DOMAIN-SUFFIX, wogg.xxooo.cf
+DOMAIN-SUFFIX, wogg.333232.xyz
+DOMAIN-SUFFIX, www.wogg.one
+DOMAIN-SUFFIX, www.wogg.lol
 # > 木偶哥哥 (Muou)
-host, 666.666291.xyz
-host, www.muou.asia
-host, www.muou.site
+DOMAIN-SUFFIX, 666.666291.xyz
+DOMAIN-SUFFIX, www.muou.asia
+DOMAIN-SUFFIX, www.muou.site
 # > 肥猫 (Feimao)
-host, feimaoai.site
-host, feimao666.fun
-host, feimao888.fun
+DOMAIN-SUFFIX, feimaoai.site
+DOMAIN-SUFFIX, feimao666.fun
+DOMAIN-SUFFIX, feimao888.fun
 # > 小米 (Mihdr)
-host, mihdr.top
-host, www.miqk.cc
-host, www.mihdr.top
+DOMAIN-SUFFIX, mihdr.top
+DOMAIN-SUFFIX, www.miqk.cc
+DOMAIN-SUFFIX, www.mihdr.top
 # > 多多 (YYDS)
-host, tv.yydsys.top
-host, tv.yydsys.cc
-host, tv.214521.xyz
+DOMAIN-SUFFIX, tv.yydsys.top
+DOMAIN-SUFFIX, tv.yydsys.cc
+DOMAIN-SUFFIX, tv.214521.xyz
 # > 二小 (Erxiao)
-host, 2xiaopan.fun
-host, erxiaofn.click
-host, erxiaofn.site
-host, xiaoer.5568.eu.org
+DOMAIN-SUFFIX, 2xiaopan.fun
+DOMAIN-SUFFIX, erxiaofn.click
+DOMAIN-SUFFIX, erxiaofn.site
+DOMAIN-SUFFIX, xiaoer.5568.eu.org
 # > 小盒万物 (Xiaohe)
-host, xhww.net
-host, www.xhww.net
+DOMAIN-SUFFIX, xhww.net
+DOMAIN-SUFFIX,, www.xhww.net
 # > 其他 (Others)
 # 至臻
-host, www.zhizhenpan.fun
+DOMAIN-SUFFIX, www.zhizhenpan.fun
 # 欧歌
-host, woog.nxog.eu.org
+DOMAIN-SUFFIX, woog.nxog.eu.org
 # 小萨
-host, xsayang.fun
+DOMAIN-SUFFIX, xsayang.fun
