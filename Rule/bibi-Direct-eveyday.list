@@ -13,3 +13,39 @@ DOMAIN-SUFFIX,www.speedtest.net
 # Jstv加载
 DOMAIN-SUFFIX,image.tmdb.org
 DOMAIN-SUFFIX,www.miqk.cc
+# > 玩偶哥哥 (Wogg)
+host, wogg.xxooo.cf
+host, wogg.333232.xyz
+host, www.wogg.one
+host, www.wogg.lol
+# > 木偶哥哥 (Muou)
+host, 666.666291.xyz
+host, www.muou.asia
+host, www.muou.site
+# > 肥猫 (Feimao)
+host, feimaoai.site
+host, feimao666.fun
+host, feimao888.fun
+# > 小米 (Mihdr)
+host, mihdr.top
+host, www.miqk.cc
+host, www.mihdr.top
+# > 多多 (YYDS)
+host, tv.yydsys.top
+host, tv.yydsys.cc
+host, tv.214521.xyz
+# > 二小 (Erxiao)
+host, 2xiaopan.fun
+host, erxiaofn.click
+host, erxiaofn.site
+host, xiaoer.5568.eu.org
+# > 小盒万物 (Xiaohe)
+host, xhww.net
+host, www.xhww.net
+# > 其他 (Others)
+# 至臻
+host, www.zhizhenpan.fun
+# 欧歌
+host, woog.nxog.eu.org
+# 小萨
+host, xsayang.fun
