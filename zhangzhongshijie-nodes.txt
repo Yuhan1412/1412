@@ -1,0 +1,30 @@
+剩余流量：14196.17 GB = ss, auth-center.zzdy25.com, 36324, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+套餐到期：长期有效 = ss, auth-center.zzdy25.com, 36324, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+🏡家：www.zzsjpro.com = ss, auth-center.zzdy25.com, 36324, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK01🇭🇰影视娱乐 = ss, hook-1.monohotel.world, 35550, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK02🇭🇰影视娱乐 = ss, hook-1.monohotel.world, 35552, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK03🇭🇰影视娱乐 = ss, hook-1.monohotel.world, 35551, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK04🇭🇰影视娱乐 = ss, hook-1.monohotel.world, 35553, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+US01🇺🇸AI专用 = anytls, usany01.anynew.world, 31125, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=meta01.driftmara.com, skip-cert-verify=false, udp-relay=true
+US02🇺🇸AI专用 = anytls, usany01.anynew.world, 31126, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=meta01.driftmara.com, skip-cert-verify=false, udp-relay=true
+JP01🇯🇵AI解锁 = anytls, jee.monohotel.world, 31210, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=edge02.driftmara.com, skip-cert-verify=false, udp-relay=true
+JP02🇯🇵AI解锁 = anytls, jee.monohotel.world, 31211, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=edge02.driftmara.com, skip-cert-verify=false, udp-relay=true
+台湾01丨AI专线 = ss, case.monohotel.world, 31341, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+台湾02丨AI专线 = ss, case.monohotel.world, 31342, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+SG01🇸🇬AI专线 = ss, meet.monohotel.world, 35345, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+SG02🇸🇬AI专线 = ss, meet.monohotel.world, 35346, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+JP03🇯🇵AI优化 = vless, jp001.monohotel.world, 35211, username=d14d034b-7f14-4050-84a5-6781e0852f50, tls=true, sni=www.swift.org, skip-cert-verify=false, udp-relay=true, reality-public-key=bcwqOoYuXFpXl5T6eYycCW762XcfrrqwNXofQVKrR20, reality-short-id=00f329dd
+JP04🇯🇵AI优化 = vless, jp001.monohotel.world, 35214, username=d14d034b-7f14-4050-84a5-6781e0852f50, tls=true, sni=www.swift.org, skip-cert-verify=false, udp-relay=true, reality-public-key=AmJHbJQ2EnEOeYoUowCumnkTfdRieeaweOuiirUdVTs, reality-short-id=cc56bc82
+台湾03丨AI优化 = anytls, elite.vaelor.world, 51520, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=meet03.driftmara.com, skip-cert-verify=false, udp-relay=true
+台湾04丨AI优化 = anytls, elite.vaelor.world, 51521, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=meet03.driftmara.com, skip-cert-verify=false, udp-relay=true
+US03🇺🇸AI优化 = anytls, grand.vaelor.world, 35401, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=mail04.driftmara.com, skip-cert-verify=false, udp-relay=true
+US04🇺🇸AI优化 = anytls, grand.vaelor.world, 35402, password=d14d034b-7f14-4050-84a5-6781e0852f50, sni=mail04.driftmara.com, skip-cert-verify=false, udp-relay=true
+HK05🇭🇰办公日常 = ss, hiking.vaelor.world, 35556, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK06🇭🇰办公日常 = ss, auth-center.zzdy25.com, 37328, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK07🇭🇰办公日常 = ss, hiking.vaelor.world, 35557, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+HK08🇭🇰办公日常 = ss, auth-center.zzdy25.com, 37329, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+SG01🇸🇬AI优化 = vless, studio.monohotel.world, 39443, username=d14d034b-7f14-4050-84a5-6781e0852f50, tls=true, sni=www.swift.org, skip-cert-verify=false, udp-relay=true, reality-public-key=GsNwL-wb8LNLrKjhrvcI-4IJSsccUSqO7ZqGKg44XA0, reality-short-id=f1f2a4e7
+SG02🇸🇬AI优化 = vless, studio.monohotel.world, 39454, username=d14d034b-7f14-4050-84a5-6781e0852f50, tls=true, sni=www.swift.org, skip-cert-verify=false, udp-relay=true, reality-public-key=ZqvQwCmy7NI7RHvylIphL7BIyYExFf3WPLMciuIxjXQ, reality-short-id=a11e3653
+美国02丨Netflix = ss, use.vaelor.world, 36112, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+美国03丨ChatGPT = ss, use.vaelor.world, 36113, encrypt-method=chacha20-ietf-poly1305, password=d14d034b-7f14-4050-84a5-6781e0852f50, udp-relay=true
+
