@@ -200,10 +200,10 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
         <input id="lonInput" type="number" inputmode="decimal" step="any" min="-180" max="180" placeholder="113.941140">
       </label>
       <label>精度（米）
-        <input id="accInput" type="number" inputmode="numeric" step="1" min="1" value="25">
+        <input id="accInput" type="number" inputmode="numeric" step="1" min="1" value="65">
       </label>
       <label>扰动半径（米，0=关闭）
-        <input id="radiusInput" type="number" inputmode="decimal" step="1" min="0" value="0">
+        <input id="radiusInput" type="number" inputmode="decimal" step="1" min="0" value="50">
       </label>
     </div>
     <div class="actions">
@@ -349,7 +349,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       .then(function (d) {
         if (d && d.success && finite(Number(d.latitude)) && finite(Number(d.longitude))) {
           var lat = Number(d.latitude), lon = Number(d.longitude);
-          var acc = Number(d.accuracy) || 25;
+          var acc = Number(d.accuracy) || 65;
           var radius = Number(d.randomRadius) || 0;
           setInputs(lat, lon, 6);
           accInput.value = acc;
@@ -376,7 +376,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
         if (d && d.success && finite(Number(d.latitude)) && finite(Number(d.longitude))) {
           var lat = Number(d.latitude), lon = Number(d.longitude);
           setInputs(lat, lon, 6);
-          accInput.value = Number(d.accuracy) || 25;
+          accInput.value = Number(d.accuracy) || 65;
           radiusInput.value = Number(d.randomRadius) || 0;
           updateMarker(true);
           if (hasMap && map) map.setView([lat, lon], Math.max(map.getZoom(), 14));
@@ -444,7 +444,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     if (!finite(lat) || !finite(lon)) return toast('请先选择位置或填写经纬度');
     if (lat < -90 || lat > 90) return toast('纬度必须在 -90 到 90 之间');
     if (lon < -180 || lon > 180) return toast('经度必须在 -180 到 180 之间');
-    if (!finite(acc) || acc <= 0) acc = 25;
+    if (!finite(acc) || acc <= 0) acc = 65;
     acc = Math.max(1, Math.round(acc));
     if (!finite(radius) || radius < 0) radius = 0;
 
@@ -485,7 +485,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     apiRequest('action=clear')
       .then(function (d) {
         if (d && d.success) {
-          radiusInput.value = 0;
+          radiusInput.value = 50;
           setStatus('已清除坐标：当前为透传模式，定位响应不再被改写。', 'ok');
           toast('已清除，恢复真实定位');
         } else {
@@ -608,7 +608,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     if (!finite(lat) || !finite(lon)) return toast('请先选择位置或填写经纬度');
     if (lat < -90 || lat > 90) return toast('纬度必须在 -90 到 90 之间');
     if (lon < -180 || lon > 180) return toast('经度必须在 -180 到 180 之间');
-    if (!finite(acc) || acc <= 0) acc = 25;
+    if (!finite(acc) || acc <= 0) acc = 65;
     acc = Math.max(1, Math.round(acc));
     if (!finite(radius) || radius < 0) radius = 0;
 
@@ -636,8 +636,8 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     var fav = loadFavorites()[idx];
     if (!fav) return renderFavorites();
     setInputs(Number(fav.lat), Number(fav.lon), 6);
-    accInput.value = Number(fav.acc) || 25;
-    radiusInput.value = Number(fav.radius) || 0;
+    accInput.value = Number(fav.acc) || 65;
+    radiusInput.value = Number(fav.radius) || 50;
     updateMarker(true);
     if (hasMap && map) map.setView([Number(fav.lat), Number(fav.lon)], Math.max(map.getZoom(), 14));
     setStatus('已选择收藏「' + fav.name + '」：纬度 ' + Number(fav.lat).toFixed(6) +
