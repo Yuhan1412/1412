@@ -1,0 +1,13 @@
+#!name=Reloc (SSL By Pass)
+#!desc=将 Apple 网络定位的 5 个域名转发给 reloc-revived 处理，Surge 无需开启 MITM 或安装 CA。使用前请先在主配置 [Proxy] 中定义 RELOC-Revived 策略。
+#!author=reloc-revived
+#!category=Tools
+#!arguments=policy:RELOC-Revived
+#!arguments-desc=policy: 主配置 [Proxy] 中指向 reloc-revived 的策略名（必须先在主配置中定义）
+
+[Rule]
+DOMAIN,gs-loc.apple.com,{{{policy}}}
+DOMAIN,gs-loc-cn.apple.com,{{{policy}}}
+DOMAIN,gsp-ssl.ls.apple.com,{{{policy}}}
+DOMAIN,bluedot.is.autonavi.com,{{{policy}}}
+DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,{{{policy}}}
