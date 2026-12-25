@@ -16,7 +16,6 @@ DOMAIN-KEYWORD,duboku
 DOMAIN-KEYWORD,6tm.wdubo.com
 DOMAIN-KEYWORD,ndubo.com
 DOMAIN-KEYWORD,nboku
-DOMAIN-KEYWORD,aliyuncs
 DOMAIN-KEYWORD,kdubo.com
 DOMAIN-KEYWORD,vdubo.com
 DOMAIN-KEYWORD,xdubo.com
@@ -35,20 +34,15 @@ DOMAIN-KEYWORD,client.night-furyx.com
 DOMAIN-KEYWORD,ghp.xptvhelper.link
 # XPTV-厂长主页
 DOMAIN,www.czzyvideo.com
-DOMAIN,qimgs.qunarzz.com
 DOMAIN,lf16-fe.resso.me
-DOMAIN-SUFFIX,akamaized.net
 DOMAIN,t001.czzy.fun
 DOMAIN,vunyundun.czys.art
-DOMAIN-SUFFIX,larksuitecdn.com
-DOMAIN,dc.xhscdn.com
 # XPTV-影视天堂
 DOMAIN,ysttv.com
 DOMAIN-KEYWORD,7dgirl.org
 # famliy合集
 DOMAIN-KEYWORD,whatshub.top
 # githubusercontent链接更新 
-DOMAIN-KEYWORD,githubusercontent.com
 # madou/taian
 DOMAIN-KEYWORD,madou.club
 DOMAIN-KEYWORD,taiav.com
