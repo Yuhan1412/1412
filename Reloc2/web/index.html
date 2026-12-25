@@ -190,6 +190,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       <input id="searchInput" type="search" placeholder="搜索地点（如：深圳湾公园）" autocomplete="off" enterkeyhint="search">
       <button id="searchBtn" class="btn secondary" type="button">搜索</button>
       <button id="locateBtn" class="btn ghost" type="button">快捷指令定位</button>
+      <button id="gpsBtn" class="btn ghost" type="button">GPS开关</button>
     </div>
     <div class="coords-grid">
       <label>纬度 (WGS84)
@@ -667,6 +668,9 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   searchBtn.addEventListener('click', searchPlace);
   locateBtn.addEventListener('click', function () {
     window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('选点定位');
+  });
+  document.getElementById('gpsBtn').addEventListener('click', function () {
+    window.location.href = 'App-Prefs:Privacy&path=LOCATION';
   });
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); searchPlace(); }
