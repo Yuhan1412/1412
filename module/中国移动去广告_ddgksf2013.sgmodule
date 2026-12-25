@@ -1,0 +1,39 @@
+#!name=中国移动去广告@ddgksf2013
+#!desc=全面净化
+#!category=ddgksf2013
+
+[Body Rewrite]
+http-response-jq ^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos 'if (.body? | type) == "array" then .body |= map(select(.adPosId != 66283)) else . end'
+http-response-jq ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner 'if (.list? | type) == "array" then .list = [] else . end'
+http-response-jq ^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery 'if (.list? | type) == "array" then .list |= map(select(((.angularContent? | type) == "string" and .angularContent != "") | not)) else . end'
+
+[Script]
+chinamobile.ads = type=http-request, pattern=^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(\?|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, timeout=60
+
+chinamobile.ads = type=http-request, pattern=^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^#]*&)?channelCode=P00000008211(&|$), script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/bottomNavigationService\/getNavigationInfo, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/getNavigation, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homePage\/getTopAreaList, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/mypage\/getMyPageWaterFall, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/multipleInterfaces\/aggregationData, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homepagePopup\/getSortInfo, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/dropsAdverService\/getDropsAdverNew, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/apm\.app\.coc\.10086\.cn\/biz-orange\/DN\/titleBar\/getMetaverse, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+chinamobile.ads = type=http-response, pattern=^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverListNew, script-path=https://ddgksf2013.top/scripts/chinamobile.ads.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% client.app.coc.10086.cn, apm.app.coc.10086.cn, ad.mcloud.139.com, fintech.12580life.com, ddgksf2013.top, dev.coc.10086.cn
+

@@ -1,0 +1,9 @@
+#!name=xinzang
+#!desc=xinzang
+
+[Script]
+xinzang = type=http-response, pattern=^https?:\/\/api\.995120\.cn\/mini\/api\/appleplus\/, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/xinzang.js, requires-body=true, max-size=-1, timeout=60
+
+[MITM]
+hostname = %APPEND% api.995120.cn
+
