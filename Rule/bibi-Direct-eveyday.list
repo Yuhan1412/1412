@@ -66,3 +66,6 @@ DOMAIN-SUFFIX,rustdesk.com
 IP-CIDR,94.74.67.179/32,no-resolve
 # 天翼云盘走直连（大流量ponte会崩）
 DOMAIN-SUFFIX,ctyunxs.cn
+
+# 可莉插件中心
+DOMAIN-SUFFIX,kelee.one
