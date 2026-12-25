@@ -5,3 +5,8 @@ DOMAIN,v66-ad.ndcjl.com,REJECT
 DOMAIN,api-events.8ziben.com,REJECT
 DOMAIN-SUFFIX,yximgs.com,REJECT
 DOMAIN-SUFFIX,adkwai.com,REJECT
+# 微信下载视频快
+DOMAIN,dns.weixin.qq.com.cn
+# 屏蔽系统更新
+DOMAIN,mesu.apple.com
+DOMAIN,gdmf.apple.com
