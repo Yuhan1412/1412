@@ -49,3 +49,18 @@ DOMAIN-SUFFIX, www.zhizhenpan.fun
 DOMAIN-SUFFIX, woog.nxog.eu.org
 # 小萨
 DOMAIN-SUFFIX, xsayang.fun
+# 优选ip地址检测（必须直连）
+DOMAIN-SUFFIX,fxxk.dedyn.io
+DOMAIN-SUFFIX,bestcf.fxxk.dedyn.io
+# 4gtv
+DOMAIN-SUFFIX,4gtv.cnlive.club
+# asspp安装app
+DOMAIN-SUFFIX,app.localhost.qaq.wiki
+DOMAIN-SUFFIX,zbbbnn.dynv6.net
+# DDNS域名
+DOMAIN-KEYWORD,yuhan1412.dynv6.net
+DOMAIN-SUFFIX,script.hub
+# rustdesk
+DOMAIN-SUFFIX,rustdesk.com
+# 睿博士监控（直连）
+IP-CIDR,94.74.67.179/32,no-resolve
