@@ -68,3 +68,11 @@ IP-CIDR,94.74.67.179/32,no-resolve
 DOMAIN-SUFFIX,ctyunxs.cn
 # 可莉插件中心
 DOMAIN-SUFFIX,kelee.one
+# 大流量直连（不回家）
+DOMAIN-SUFFIX,douyin.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,qchannel01.cn
+DOMAIN-SUFFIX,qchannel03.cn
+DOMAIN-SUFFIX,wx.qlogo.cn
