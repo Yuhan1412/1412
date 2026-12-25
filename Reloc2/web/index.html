@@ -670,7 +670,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('选点定位');
   });
   document.getElementById('gpsBtn').addEventListener('click', function () {
-    window.location.href = 'App-Prefs:Privacy&path=LOCATION';
+    window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('GPS开关');
   });
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); searchPlace(); }
