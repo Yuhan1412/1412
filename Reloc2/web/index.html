@@ -671,7 +671,20 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   });
 
   initMap();
-  queryActive(false);
+  var urlParams = new URLSearchParams(window.location.search);
+  var paramLat = parseFloat(urlParams.get('lat'));
+  var paramLon = parseFloat(urlParams.get('lng') || urlParams.get('lon'));
+  if (isFinite(paramLat) && isFinite(paramLon) &&
+      paramLat >= -90 && paramLat <= 90 && paramLon >= -180 && paramLon <= 180) {
+    setInputs(paramLat, paramLon, 6);
+    updateMarker(true);
+    if (hasMap && map) map.setView([paramLat, paramLon], Math.max(map.getZoom(), 15));
+    setStatus('已定位到当前位置：纬度 ' + paramLat.toFixed(6) + '，经度 ' + paramLon.toFixed(6) +
+      '。尚未储存，确认无误后点「储存到设备」或收藏。', 'ok');
+    toast('已定位到当前位置附近');
+  } else {
+    queryActive(false);
+  }
 })();
 </script>
 </body>
