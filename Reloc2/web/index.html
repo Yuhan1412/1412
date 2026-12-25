@@ -123,6 +123,32 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
 .status.ok { background: #eaf9ee; color: #1d7a35; }
 .status.warn { background: #fff5e5; color: #9a5b00; }
 .status.err { background: #ffeceb; color: #b3261e; }
+.fav-hint { font-size: 12px; color: var(--gray); line-height: 1.5; margin-bottom: 12px; }
+.fav-row { display: flex; gap: 8px; margin-bottom: 4px; }
+.fav-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d1d1d6;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+}
+.fav-row input:focus { border-color: var(--blue); }
+.fav-empty { font-size: 13px; color: var(--gray); padding: 8px 2px 2px; }
+.fav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #e5e5ea;
+}
+.fav-item:first-child { border-top: none; }
+.fav-info { flex: 1; min-width: 0; }
+.fav-name { font-size: 15px; font-weight: 500; word-break: break-word; }
+.fav-meta { font-size: 12px; color: var(--gray); margin-top: 2px; word-break: break-word; }
+.fav-item .btn { padding: 8px 12px; font-size: 14px; }
 .note { font-size: 13px; color: #3a3a3c; line-height: 1.65; }
 .note ul { padding-left: 18px; }
 .note li { margin-bottom: 4px; }
@@ -188,6 +214,16 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     <div id="status" class="status">正在读取设备状态…</div>
   </section>
 
+  <section class="card">
+    <h2>收藏地点</h2>
+    <p class="fav-hint">把当前经纬度、精度和扰动半径存成收藏，下次打开点「应用并储存」即可，不用重新选点。收藏保存在本浏览器里，换设备或清除浏览器数据会丢失。</p>
+    <div class="fav-row">
+      <input id="favNameInput" type="text" placeholder="收藏名称（如：公司）" autocomplete="off" enterkeyhint="done" maxlength="40">
+      <button id="favAddBtn" class="btn primary" type="button">收藏当前地点</button>
+    </div>
+    <div id="favList"></div>
+  </section>
+
   <section class="card note">
     <h2>使用提示</h2>
     <ul>
@@ -216,6 +252,9 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   var saveBtn = document.getElementById('saveBtn');
   var queryBtn = document.getElementById('queryBtn');
   var clearBtn = document.getElementById('clearBtn');
+  var favNameInput = document.getElementById('favNameInput');
+  var favAddBtn = document.getElementById('favAddBtn');
+  var favList = document.getElementById('favList');
   var statusBox = document.getElementById('status');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
@@ -328,7 +367,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       });
   }
 
-  function save() {
+  function save(label) {
     var lat = parseNum(latInput);
     var lon = parseNum(lonInput);
     var acc = parseNum(accInput);
@@ -351,10 +390,10 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
         if (d && d.success) {
           accInput.value = acc;
           radiusInput.value = radius;
-          setStatus('已保存：经度 ' + Number(lon).toFixed(6) + '，纬度 ' + Number(lat).toFixed(6) +
+          setStatus('已保存' + (label ? '收藏「' + label + '」' : '') + '：经度 ' + Number(lon).toFixed(6) + '，纬度 ' + Number(lat).toFixed(6) +
             '，精度 ' + acc + ' 米' + (radius > 0 ? '，扰动 ' + radius + ' 米' : '') +
             '。请按下方顺序刷新定位。', 'ok');
-          toast('坐标已保存，下次定位生效');
+          toast(label ? '已应用并储存收藏「' + label + '」' : '坐标已保存，下次定位生效');
         } else {
           var msg = (d && d.error) ? d.error : '保存失败';
           setStatus('保存失败：' + msg, 'err');
@@ -422,7 +461,139 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       });
   }
 
-  saveBtn.addEventListener('click', save);
+  var FAV_KEY = 'reloc-favorites-v1';
+
+  function loadFavorites() {
+    try {
+      var raw = window.localStorage.getItem(FAV_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (f) {
+        return f && typeof f.name === 'string' && finite(Number(f.lat)) && finite(Number(f.lon));
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function storeFavorites(list) {
+    try {
+      window.localStorage.setItem(FAV_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderFavorites() {
+    var list = loadFavorites();
+    favList.innerHTML = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'fav-empty';
+      empty.textContent = '还没有收藏。选好地点后填个名字，点「收藏当前地点」。';
+      favList.appendChild(empty);
+      return;
+    }
+    list.forEach(function (fav, idx) {
+      var item = document.createElement('div');
+      item.className = 'fav-item';
+
+      var info = document.createElement('div');
+      info.className = 'fav-info';
+      var name = document.createElement('div');
+      name.className = 'fav-name';
+      name.textContent = fav.name;
+      var meta = document.createElement('div');
+      meta.className = 'fav-meta';
+      meta.textContent = '纬度 ' + Number(fav.lat).toFixed(6) + '，经度 ' + Number(fav.lon).toFixed(6) +
+        '，精度 ' + (Number(fav.acc) || 25) + ' 米' +
+        (Number(fav.radius) > 0 ? '，扰动 ' + Number(fav.radius) + ' 米' : '');
+      info.appendChild(name);
+      info.appendChild(meta);
+
+      var applyBtn = document.createElement('button');
+      applyBtn.className = 'btn ghost';
+      applyBtn.type = 'button';
+      applyBtn.textContent = '应用并储存';
+      applyBtn.addEventListener('click', function () { applyFavorite(idx); });
+
+      var delBtn = document.createElement('button');
+      delBtn.className = 'btn danger';
+      delBtn.type = 'button';
+      delBtn.textContent = '删除';
+      delBtn.addEventListener('click', function () { deleteFavorite(idx); });
+
+      item.appendChild(info);
+      item.appendChild(applyBtn);
+      item.appendChild(delBtn);
+      favList.appendChild(item);
+    });
+  }
+
+  function addFavorite() {
+    var lat = parseNum(latInput);
+    var lon = parseNum(lonInput);
+    var acc = parseNum(accInput);
+    var radius = parseNum(radiusInput);
+    if (!finite(lat) || !finite(lon)) return toast('请先选择位置或填写经纬度');
+    if (lat < -90 || lat > 90) return toast('纬度必须在 -90 到 90 之间');
+    if (lon < -180 || lon > 180) return toast('经度必须在 -180 到 180 之间');
+    if (!finite(acc) || acc <= 0) acc = 25;
+    acc = Math.max(1, Math.round(acc));
+    if (!finite(radius) || radius < 0) radius = 0;
+
+    var list = loadFavorites();
+    var name = favNameInput.value.trim() || searchInput.value.trim() ||
+      ('收藏 ' + (list.length + 1));
+    var existing = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name === name) { existing = i; break; }
+    }
+    var fav = { name: name, lat: lat, lon: lon, acc: acc, radius: radius };
+    if (existing >= 0) {
+      if (!window.confirm('已有同名收藏「' + name + '」，用当前地点覆盖它？')) return;
+      list[existing] = fav;
+    } else {
+      list.push(fav);
+    }
+    if (!storeFavorites(list)) return toast('收藏失败：浏览器不允许本地存储', 3200);
+    favNameInput.value = '';
+    renderFavorites();
+    toast(existing >= 0 ? '已更新收藏「' + name + '」' : '已收藏「' + name + '」');
+  }
+
+  function applyFavorite(idx) {
+    var fav = loadFavorites()[idx];
+    if (!fav) return renderFavorites();
+    setInputs(Number(fav.lat), Number(fav.lon), 6);
+    accInput.value = Number(fav.acc) || 25;
+    radiusInput.value = Number(fav.radius) || 0;
+    updateMarker(true);
+    if (hasMap && map) map.setView([Number(fav.lat), Number(fav.lon)], Math.max(map.getZoom(), 14));
+    setStatus('已选择收藏「' + fav.name + '」：纬度 ' + Number(fav.lat).toFixed(6) +
+      '，经度 ' + Number(fav.lon).toFixed(6) + '，正在储存到设备…', '');
+    save(fav.name);
+  }
+
+  function deleteFavorite(idx) {
+    var list = loadFavorites();
+    var fav = list[idx];
+    if (!fav) return renderFavorites();
+    if (!window.confirm('确定删除收藏「' + fav.name + '」？')) return;
+    list.splice(idx, 1);
+    if (!storeFavorites(list)) return toast('删除失败：浏览器不允许本地存储', 3200);
+    renderFavorites();
+    toast('已删除收藏「' + fav.name + '」');
+  }
+
+  favAddBtn.addEventListener('click', addFavorite);
+  favNameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addFavorite(); }
+  });
+  renderFavorites();
+
+  saveBtn.addEventListener('click', function () { save(); });
   queryBtn.addEventListener('click', function () { queryActive(true); });
   clearBtn.addEventListener('click', clearSaved);
   searchBtn.addEventListener('click', searchPlace);
