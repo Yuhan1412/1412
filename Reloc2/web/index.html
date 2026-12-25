@@ -189,6 +189,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     <div class="search-row">
       <input id="searchInput" type="search" placeholder="搜索地点（如：深圳湾公园）" autocomplete="off" enterkeyhint="search">
       <button id="searchBtn" class="btn secondary" type="button">搜索</button>
+      <button id="locateBtn" class="btn ghost" type="button">定位</button>
     </div>
     <div class="coords-grid">
       <label>纬度 (WGS84)
@@ -249,6 +250,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   var radiusInput = document.getElementById('radiusInput');
   var searchInput = document.getElementById('searchInput');
   var searchBtn = document.getElementById('searchBtn');
+  var locateBtn = document.getElementById('locateBtn');
   var saveBtn = document.getElementById('saveBtn');
   var queryBtn = document.getElementById('queryBtn');
   var clearBtn = document.getElementById('clearBtn');
@@ -365,6 +367,72 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
         setStatus('查询失败：请确认选点页面与代理服务正常，且页面不是离线打开。', 'err');
         if (showToast) toast('查询失败');
       });
+  }
+
+  function fallbackToSaved(reason) {
+    return apiRequest('action=query')
+      .then(function (d) {
+        if (d && d.success && finite(Number(d.latitude)) && finite(Number(d.longitude))) {
+          var lat = Number(d.latitude), lon = Number(d.longitude);
+          setInputs(lat, lon, 6);
+          accInput.value = Number(d.accuracy) || 25;
+          radiusInput.value = Number(d.randomRadius) || 0;
+          updateMarker(true);
+          if (hasMap && map) map.setView([lat, lon], Math.max(map.getZoom(), 14));
+          setStatus(reason + '已回退到当前已储存坐标：纬度 ' + lat.toFixed(6) +
+            '，经度 ' + lon.toFixed(6) + '，可在附近继续选点。', 'warn');
+          toast('浏览器定位不可用，已回到已储存坐标', 3200);
+        } else {
+          setStatus(reason + '且设备上没有已储存坐标可回退，请搜索地点或在地图上手动选点。', 'err');
+          toast('定位失败，请手动选点', 3200);
+        }
+      })
+      .catch(function () {
+        setStatus(reason + '回退查询也失败：请确认选点页面与代理服务正常。', 'err');
+        toast('定位失败，请手动选点', 3200);
+      });
+  }
+
+  function locateMe() {
+    locateBtn.disabled = true;
+    locateBtn.textContent = '定位中…';
+    function done() {
+      locateBtn.disabled = false;
+      locateBtn.textContent = '定位';
+    }
+    if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+      fallbackToSaved('此浏览器不支持地理定位。').then(done, done);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        var lat = pos.coords.latitude;
+        var lon = pos.coords.longitude;
+        var acc = Math.round(pos.coords.accuracy || 0);
+        setInputs(lat, lon, 6);
+        updateMarker(true);
+        if (hasMap && map) map.setView([lat, lon], Math.max(map.getZoom(), 15));
+        setStatus('浏览器定位：纬度 ' + Number(lat).toFixed(6) + '，经度 ' + Number(lon).toFixed(6) +
+          (acc > 0 ? '，精度约 ' + acc + ' 米' : '') +
+          '。尚未储存，确认无误后点「储存到设备」或收藏。', 'ok');
+        toast('已定位到当前位置附近');
+        done();
+      },
+      function (err) {
+        var reason;
+        if (err && err.code === 1) {
+          reason = window.isSecureContext
+            ? '浏览器定位被拒绝（未授予定位权限）。'
+            : '浏览器定位被拒绝：本页是 HTTP 非安全上下文，iOS Safari 通常不允许网页定位。';
+        } else if (err && err.code === 3) {
+          reason = '浏览器定位超时。';
+        } else {
+          reason = '浏览器定位不可用（位置服务关闭或暂时无法确定位置）。';
+        }
+        fallbackToSaved(reason).then(done, done);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
   }
 
   function save(label) {
@@ -597,6 +665,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   queryBtn.addEventListener('click', function () { queryActive(true); });
   clearBtn.addEventListener('click', clearSaved);
   searchBtn.addEventListener('click', searchPlace);
+  locateBtn.addEventListener('click', locateMe);
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); searchPlace(); }
   });
