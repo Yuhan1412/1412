@@ -146,7 +146,8 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
 }
 .fav-item:first-child { border-top: none; }
 .fav-info { flex: 1; min-width: 0; }
-.fav-name { font-size: 15px; font-weight: 500; word-break: break-word; }
+.fav-name { font-size: 15px; font-weight: 600; word-break: break-word; }
+.fav-address { font-size: 13px; color: var(--gray); margin-top: 2px; word-break: break-word; }
 .fav-meta { font-size: 12px; color: var(--gray); margin-top: 2px; word-break: break-word; }
 .fav-item .btn { padding: 8px 12px; font-size: 14px; }
 .note { font-size: 13px; color: #3a3a3c; line-height: 1.65; }
@@ -436,6 +437,14 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     );
   }
 
+  // Same mechanism as the GPS开关 button: run the user's GPS开关 shortcut,
+  // which opens 设置 → 隐私与安全性 → 定位服务.
+  function openGpsSettings() {
+    setTimeout(function () {
+      window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('GPS开关');
+    }, 900);
+  }
+
   function save(label) {
     var lat = parseNum(latInput);
     var lon = parseNum(lonInput);
@@ -463,6 +472,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
             '，精度 ' + acc + ' 米' + (radius > 0 ? '，扰动 ' + radius + ' 米' : '') +
             '。请按下方顺序刷新定位。', 'ok');
           toast(label ? '已应用并储存收藏「' + label + '」' : '坐标已保存，下次定位生效');
+          openGpsSettings();
         } else {
           var msg = (d && d.error) ? d.error : '保存失败';
           setStatus('保存失败：' + msg, 'err');
@@ -488,6 +498,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
           radiusInput.value = 50;
           setStatus('已清除坐标：当前为透传模式，定位响应不再被改写。', 'ok');
           toast('已清除，恢复真实定位');
+          openGpsSettings();
         } else {
           var msg = (d && d.error) ? d.error : '清除失败';
           setStatus('清除失败：' + msg, 'err');
@@ -573,12 +584,20 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       var name = document.createElement('div');
       name.className = 'fav-name';
       name.textContent = fav.name;
+      info.appendChild(name);
+      if (fav.address) {
+        var addr = document.createElement('div');
+        addr.className = 'fav-address';
+        addr.textContent = fav.address;
+        info.appendChild(addr);
+      } else {
+        queueGeocode(fav);
+      }
       var meta = document.createElement('div');
       meta.className = 'fav-meta';
       meta.textContent = '纬度 ' + Number(fav.lat).toFixed(6) + '，经度 ' + Number(fav.lon).toFixed(6) +
         '，精度 ' + (Number(fav.acc) || 25) + ' 米' +
         (Number(fav.radius) > 0 ? '，扰动 ' + Number(fav.radius) + ' 米' : '');
-      info.appendChild(name);
       info.appendChild(meta);
 
       var applyBtn = document.createElement('button');
@@ -598,6 +617,65 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       item.appendChild(delBtn);
       favList.appendChild(item);
     });
+  }
+
+  // Reverse-geocode favorites via Nominatim (country/state/city/county/
+  // suburb), stored in the favorite object. Sequential queue to stay
+  // within Nominatim usage policy; failures just leave no address line.
+  var geocodeQueue = [];
+  var geocodeRunning = false;
+  var geocodeTried = {};
+
+  function favKey(fav) {
+    return fav.name + '|' + Number(fav.lat).toFixed(6) + '|' + Number(fav.lon).toFixed(6);
+  }
+
+  function queueGeocode(fav) {
+    var key = favKey(fav);
+    if (geocodeTried[key]) return;
+    geocodeTried[key] = true;
+    geocodeQueue.push({ name: fav.name, lat: Number(fav.lat), lon: Number(fav.lon) });
+    runGeocodeQueue();
+  }
+
+  function runGeocodeQueue() {
+    if (geocodeRunning || !geocodeQueue.length) return;
+    geocodeRunning = true;
+    var job = geocodeQueue.shift();
+    fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=zh-CN' +
+        '&lat=' + encodeURIComponent(job.lat) + '&lon=' + encodeURIComponent(job.lon))
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        var a = (d && d.address) || {};
+        var parts = [a.country, a.state, a.city, a.county,
+          a.suburb || a.town || a.village || a.neighbourhood];
+        var seen = {};
+        var address = parts.filter(function (p) {
+          if (!p || seen[p]) return false;
+          seen[p] = true;
+          return true;
+        }).join(' ');
+        if (!address) return;
+        var list = loadFavorites();
+        var changed = false;
+        list.forEach(function (f) {
+          if (f.name === job.name &&
+              Math.abs(Number(f.lat) - job.lat) < 1e-9 &&
+              Math.abs(Number(f.lon) - job.lon) < 1e-9) {
+            f.address = address;
+            changed = true;
+          }
+        });
+        if (changed && storeFavorites(list)) renderFavorites();
+      })
+      .catch(function () { /* no address line on failure */ })
+      .then(function () {
+        geocodeRunning = false;
+        setTimeout(runGeocodeQueue, 1100);
+      });
   }
 
   function addFavorite() {
@@ -629,6 +707,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     if (!storeFavorites(list)) return toast('收藏失败：浏览器不允许本地存储', 3200);
     favNameInput.value = '';
     renderFavorites();
+    queueGeocode(fav);
     toast(existing >= 0 ? '已更新收藏「' + name + '」' : '已收藏「' + name + '」');
   }
 

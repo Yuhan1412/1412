@@ -36,6 +36,7 @@ func (s *server) pageResponse(req *http.Request) *http.Response {
 func (s *server) uiHandler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/reloc-settings/save", s.handleSettingsHTTP)
+	mux.HandleFunc("/reloc-settings/parse", s.handleParseHTTP)
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
