@@ -147,6 +147,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
 .fav-item:first-child { border-top: none; }
 .fav-info { flex: 1; min-width: 0; }
 .fav-name { font-size: 15px; font-weight: 600; word-break: break-word; }
+.fav-address { margin-left: 1.5em; }
 .fav-meta { font-size: 12px; color: var(--gray); margin-top: 2px; word-break: break-word; }
 .fav-item .btn { padding: 8px 12px; font-size: 14px; }
 .note { font-size: 13px; color: #3a3a3c; line-height: 1.65; }
@@ -592,7 +593,13 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       info.className = 'fav-info';
       var name = document.createElement('div');
       name.className = 'fav-name';
-      name.textContent = fav.name + (fav.address ? ' ' + fav.address : '');
+      name.textContent = fav.name;
+      if (fav.address) {
+        var addr = document.createElement('span');
+        addr.className = 'fav-address';
+        addr.textContent = fav.address;
+        name.appendChild(addr);
+      }
       info.appendChild(name);
       if (!fav.address) {
         queueGeocode(fav);
