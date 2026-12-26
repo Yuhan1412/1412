@@ -147,7 +147,6 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
 .fav-item:first-child { border-top: none; }
 .fav-info { flex: 1; min-width: 0; }
 .fav-name { font-size: 15px; font-weight: 600; word-break: break-word; }
-.fav-address { font-size: 13px; color: var(--gray); margin-top: 2px; word-break: break-word; }
 .fav-meta { font-size: 12px; color: var(--gray); margin-top: 2px; word-break: break-word; }
 .fav-item .btn { padding: 8px 12px; font-size: 14px; }
 .note { font-size: 13px; color: #3a3a3c; line-height: 1.65; }
@@ -437,12 +436,23 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
     );
   }
 
+  // Run a shortcut via a real anchor click. Safari rejects programmatic
+  // window.location navigation to custom schemes after async work/timeouts
+  // ("网址无效"), especially once the user has cancelled such an open;
+  // a genuine <a href> click is treated as user-initiated navigation.
+  function openShortcut(name) {
+    var a = document.createElement('a');
+    a.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(name);
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
   // Same mechanism as the GPS开关 button: run the user's GPS开关 shortcut,
   // which opens 设置 → 隐私与安全性 → 定位服务.
   function openGpsSettings() {
-    setTimeout(function () {
-      window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('GPS开关');
-    }, 900);
+    setTimeout(function () { openShortcut('GPS开关'); }, 900);
   }
 
   function save(label) {
@@ -490,7 +500,6 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   }
 
   function clearSaved() {
-    if (!window.confirm('确定清除已保存的坐标，并恢复真实定位（透传模式）？')) return;
     clearBtn.disabled = true;
     apiRequest('action=clear')
       .then(function (d) {
@@ -583,14 +592,9 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
       info.className = 'fav-info';
       var name = document.createElement('div');
       name.className = 'fav-name';
-      name.textContent = fav.name;
+      name.textContent = fav.name + (fav.address ? ' ' + fav.address : '');
       info.appendChild(name);
-      if (fav.address) {
-        var addr = document.createElement('div');
-        addr.className = 'fav-address';
-        addr.textContent = fav.address;
-        info.appendChild(addr);
-      } else {
+      if (!fav.address) {
         queueGeocode(fav);
       }
       var meta = document.createElement('div');
@@ -745,12 +749,8 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 16px 28px; }
   queryBtn.addEventListener('click', function () { queryActive(true); });
   clearBtn.addEventListener('click', clearSaved);
   searchBtn.addEventListener('click', searchPlace);
-  locateBtn.addEventListener('click', function () {
-    window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('选点定位');
-  });
-  document.getElementById('gpsBtn').addEventListener('click', function () {
-    window.location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('GPS开关');
-  });
+  locateBtn.addEventListener('click', function () { openShortcut('选点定位'); });
+  document.getElementById('gpsBtn').addEventListener('click', function () { openShortcut('GPS开关'); });
   searchInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); searchPlace(); }
   });
