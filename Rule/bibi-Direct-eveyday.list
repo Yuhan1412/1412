@@ -107,3 +107,6 @@ DOMAIN-SUFFIX,115cdn.com
 DOMAIN-SUFFIX,quark.cn
 DOMAIN-SUFFIX,guangyapan.com
 DOMAIN-SUFFIX,123pan.com
+# 支付宝海外IP段（mgw/datagw，GEOIP非CN会掉兜底代理）
+IP-CIDR,47.235.9.0/24,no-resolve
+IP-CIDR,155.102.4.0/24,no-resolve
